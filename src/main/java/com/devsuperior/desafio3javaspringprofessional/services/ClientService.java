@@ -42,7 +42,7 @@ public class ClientService {
         oldClient.setIncome(client.getIncome());
         oldClient.setBirthDate(client.getBirthDate());
         oldClient.setChildren(client.getChildren());
-        return oldClient;
+        return repo.save(oldClient);
     }
 
     @Transactional(propagation = Propagation.SUPPORTS)
