@@ -1,5 +1,6 @@
 package com.devsuperior.desafio3javaspringprofessional.services;
 
+import com.devsuperior.desafio3javaspringprofessional.dto.ClientDTO;
 import com.devsuperior.desafio3javaspringprofessional.entities.Client;
 import com.devsuperior.desafio3javaspringprofessional.repositories.ClientRepository;
 import com.devsuperior.desafio3javaspringprofessional.services.exceptions.ResourceNotFoundException;
@@ -17,32 +18,40 @@ public class ClientService {
     private ClientRepository repo;
 
     @Transactional(readOnly = true)
-    public Client findById(Long id) {
-        Client client = repo.findById(id.intValue()).orElseThrow(() ->
-                new ResourceNotFoundException("Recurso não encontrado."));
-        return client;
+    public ClientDTO findById(Long id) {
+        Client entity = repo.findById(id.intValue()).orElseThrow(() ->
+                new ResourceNotFoundException("Cliente não encontrado."));
+        return new ClientDTO(entity);
     }
 
     @Transactional(readOnly = true)
-    public Page<Client> findAll(Pageable pageable) {
+    public Page<ClientDTO> findAll(Pageable pageable) {
         Page<Client> result = repo.findAll(pageable);
-        return result;
+        return result.map(c -> new ClientDTO(c));
     }
 
     @Transactional
-    public Client insert(Client client) {
-        return repo.save(client);
+    public ClientDTO insert(ClientDTO dto) {
+        Client entity = new Client();
+        entity.setName(dto.getName());
+        entity.setCpf(dto.getCpf());
+        entity.setIncome(dto.getIncome());
+        entity.setBirthDate(dto.getBirthDate());
+        entity.setChildren(dto.getChildren());
+        repo.save(entity);
+        return new ClientDTO(entity);
     }
 
     @Transactional
-    public Client update(Long id, Client client) {
-        Client oldClient = repo.getReferenceById(id.intValue());
-        oldClient.setName(client.getName());
-        oldClient.setCpf(client.getCpf());
-        oldClient.setIncome(client.getIncome());
-        oldClient.setBirthDate(client.getBirthDate());
-        oldClient.setChildren(client.getChildren());
-        return repo.save(oldClient);
+    public ClientDTO update(Long id, ClientDTO dto) {
+        //Client oldClient = repo.getReferenceById(id.intValue());
+        Client entity = repo.findById(id.intValue()).orElseThrow(() -> new ResourceNotFoundException("Cliente não encontrado"));
+        entity.setName(dto.getName());
+        entity.setCpf(dto.getCpf());
+        entity.setIncome(dto.getIncome());
+        entity.setBirthDate(dto.getBirthDate());
+        entity.setChildren(dto.getChildren());
+        return new ClientDTO(entity);
     }
 
     @Transactional(propagation = Propagation.SUPPORTS)

@@ -1,7 +1,9 @@
 package com.devsuperior.desafio3javaspringprofessional.controllers;
 
+import com.devsuperior.desafio3javaspringprofessional.dto.ClientDTO;
 import com.devsuperior.desafio3javaspringprofessional.entities.Client;
 import com.devsuperior.desafio3javaspringprofessional.services.ClientService;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -19,29 +21,29 @@ public class ClientController {
     private ClientService service;
 
     @GetMapping(value = "/{id}")
-    public ResponseEntity<Client> findById(@PathVariable Long id) {
-        Client client = service.findById(id);
-        return ResponseEntity.ok(client);
+    public ResponseEntity<ClientDTO> findById(@PathVariable Long id) {
+        ClientDTO dto = service.findById(id);
+        return ResponseEntity.ok(dto);
     }
 
     @GetMapping
-    public ResponseEntity<Page<Client>> findAll(Pageable pageable) {
-        Page<Client> clients = service.findAll(pageable);
+    public ResponseEntity<Page<ClientDTO>> findAll(Pageable pageable) {
+        Page<ClientDTO> clients = service.findAll(pageable);
         return ResponseEntity.ok(clients);
     }
 
     @PostMapping
-    public ResponseEntity<Client> insert(@RequestBody Client client) {
-        client = service.insert(client);
+    public ResponseEntity<ClientDTO> insert(@Valid @RequestBody ClientDTO dto) {
+        dto = service.insert(dto);
         URI uri = ServletUriComponentsBuilder.fromCurrentRequest().path("/{id}")
-                .buildAndExpand(client.getId()).toUri();
-        return ResponseEntity.created(uri).body(client);
+                .buildAndExpand(dto.getId()).toUri();
+        return ResponseEntity.created(uri).body(dto);
     }
 
     @PutMapping(value = "/{id}")
-    public ResponseEntity<Client> update(@PathVariable Long id, @RequestBody Client client) {
-        client = service.update(id, client);
-        return ResponseEntity.ok(client);
+    public ResponseEntity<ClientDTO> update(@PathVariable Long id, @Valid @RequestBody ClientDTO dto) {
+        dto = service.update(id, dto);
+        return ResponseEntity.ok(dto);
     }
 
     @DeleteMapping(value = "/{id}")

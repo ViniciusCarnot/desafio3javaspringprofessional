@@ -1,6 +1,7 @@
 package com.devsuperior.desafio3javaspringprofessional.entities;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.*;
 
 import java.time.LocalDate;
 import java.util.Objects;
