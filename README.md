@@ -18,12 +18,12 @@ para acessar recursos de clientes.
 - Busca paginada
 -------------------------------------------------------------------------------------------------------------------------
 ## Algumas Funcionalidades
-### Busca cliente por id
+### Busca de cliente por id
 <img width="515" height="764" alt="Image" src="https://github.com/user-attachments/assets/3f522636-86a8-4514-bb38-c157935fd333" />
 
 --------------------------------------------------------------------------------------------------------------------------
 
-### Busca cliente por id, e retorna 404 para cliente inexistente
+### Busca de cliente por id, e retorna 404 para cliente inexistente
 <img width="529" height="714" alt="Image" src="https://github.com/user-attachments/assets/afbadd94-3f8a-40ba-a5ce-bd97ca7a0018" />
 
 --------------------------------------------------------------------------------------------------------------------------
@@ -43,10 +43,23 @@ para acessar recursos de clientes.
 
 --------------------------------------------------------------------------------------------------------------------------
 
-### Atualizar dados do cliente
+### Atualizar dados de um cliente
 <img width="430" height="759" alt="Image" src="https://github.com/user-attachments/assets/2c33438f-ef90-4f91-b8df-b6b7a9d97b27" />
 
 --------------------------------------------------------------------------------------------------------------------------
 
 ### Deletar cliente retorna 204
 <img width="1623" height="631" alt="Image" src="https://github.com/user-attachments/assets/3f11e381-9a97-4922-bc41-c1e2ac9c6d72" />
+
+--------------------------------------------------------------------------------------------------------------------------
+
+## Algumas imagens do código
+<img width="2560" height="1023" alt="Image" src="https://github.com/user-attachments/assets/04e22867-d592-4e15-ac46-87e88442d42b" />
+
+--------------------------------------------------------------------------------------------------------------------------
+
+<img width="2560" height="1025" alt="Image" src="https://github.com/user-attachments/assets/682dbda4-1528-4f8e-9a3b-eb07c5c32596" />
+
+--------------------------------------------------------------------------------------------------------------------------
+
+<img width="2560" height="1025" alt="Image" src="https://github.com/user-attachments/assets/c2c179f4-64b3-417c-8aa1-253825e20b79" />
