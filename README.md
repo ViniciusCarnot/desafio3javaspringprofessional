@@ -1,0 +1,52 @@
+# Desafio: CRUD de clientes
+Desafio do curso Java Spring Professional da Dev Superior. O projeto se trata de um CRUD completo utilizando padrões REST
+para acessar recursos de clientes.
+
+-------------------------------------------------------------------------------------------------------------------------
+## Tecnologias
+- Java (v.17)
+- Spring Boot (v.3.5.4)
+- Maven
+- Spring Data JPA
+- Banco de Dados: H2
+- Postman
+-------------------------------------------------------------------------------------------------------------------------  
+## Técnicas
+- Bean Validation para validação dos dados inseridos em POST, PUT
+- Tratamento e customização de exceções com ControllerAdvice e ExceptionHandler
+- Padrão Repository-Service-Controller e DTO (Data Transfer Object)
+- Busca paginada
+-------------------------------------------------------------------------------------------------------------------------
+## Algumas Funcionalidades
+### Busca cliente por id
+<img width="515" height="764" alt="Image" src="https://github.com/user-attachments/assets/3f522636-86a8-4514-bb38-c157935fd333" />
+
+--------------------------------------------------------------------------------------------------------------------------
+
+### Busca cliente por id, e retorna 404 para cliente inexistente
+<img width="529" height="714" alt="Image" src="https://github.com/user-attachments/assets/afbadd94-3f8a-40ba-a5ce-bd97ca7a0018" />
+
+--------------------------------------------------------------------------------------------------------------------------
+
+### Busca paginada de clientes
+<img width="589" height="887" alt="Image" src="https://github.com/user-attachments/assets/56d429a0-921d-4b45-b55a-9d0c3fbfb476" />
+
+--------------------------------------------------------------------------------------------------------------------------
+
+### Inserção de cliente
+<img width="417" height="766" alt="Image" src="https://github.com/user-attachments/assets/d3d15637-c241-4308-a891-223e4bc445f7" />
+
+--------------------------------------------------------------------------------------------------------------------------
+
+### Inserção de cliente retorna 422 e mensagens customizadas com dados inválidos
+<img width="560" height="861" alt="Image" src="https://github.com/user-attachments/assets/7209299f-3af4-42d9-b357-2c9d483bff10" />
+
+--------------------------------------------------------------------------------------------------------------------------
+
+### Atualizar dados do cliente
+<img width="430" height="759" alt="Image" src="https://github.com/user-attachments/assets/2c33438f-ef90-4f91-b8df-b6b7a9d97b27" />
+
+--------------------------------------------------------------------------------------------------------------------------
+
+### Deletar cliente retorna 204
+<img width="1623" height="631" alt="Image" src="https://github.com/user-attachments/assets/3f11e381-9a97-4922-bc41-c1e2ac9c6d72" />
